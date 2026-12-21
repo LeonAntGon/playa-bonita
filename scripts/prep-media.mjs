@@ -48,10 +48,11 @@ const light = Buffer.alloc(SIDE * SIDE * 4);
 for (let i = 0; i < SIDE * SIDE; i++) {
   const r = data[i * 3], g = data[i * 3 + 1], b = data[i * 3 + 2];
   const dark = Math.max(255 - r, 255 - g, 255 - b);
-  const a = Math.min(1, Math.max(0, (dark - 8) / 60));
+  // Alfa propia (más generosa que la mezcla real) y color recalculado para que sobre blanco se vea igual al original.
+  const a = dark < 8 ? 0 : Math.min(1, (dark - 8) / 110);
   const al = a * a * (3 - 2 * a);
-  const un = (c) => Math.max(0, Math.min(255, 255 - (255 - c) / Math.max(dark / 255, 0.001)));
-  rgba.set([dark < 8 ? 0 : un(r), dark < 8 ? 0 : un(g), dark < 8 ? 0 : un(b), Math.round(255 * al)], i * 4);
+  const un = (c) => (a === 0 ? 0 : Math.max(0, Math.min(255, 255 - (255 - c) / Math.max(al, 0.001))));
+  rgba.set([un(r), un(g), un(b), Math.round(255 * al)], i * 4);
   light.set([250, 246, 238, Math.round(255 * al)], i * 4);
 }
 const raw = { raw: { width: SIDE, height: SIDE, channels: 4 } };
