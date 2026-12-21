@@ -16,6 +16,11 @@
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; color-scheme: light; }
+/* En escritorio, escala al 80% (equivale a Ctrl y - hasta 80%). El visor a pantalla completa compensa el zoom. */
+@media (min-width: 1041px) {
+  html { zoom: 0.8; }
+  .viewer { zoom: 1.25; }
+}
 body { background: var(--arena); color: var(--ink); font-family: var(--font-body), system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.65; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-underline-offset: 3px; }
